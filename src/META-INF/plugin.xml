@@ -1,0 +1,84 @@
+<idea-plugin>
+  <id>io.github.route.tomorrow-light</id>
+  <name>Tomorrow Light</name>
+  <version>1.5.0</version>
+  <vendor email="d.vorotilin@gmail.com" url="https://github.com/route">Dmitry Vorotilin</vendor>
+
+  <change-notes><![CDATA[
+    <h2>1.5.0</h2>
+    <ul>
+      <li>Publish as <code>io.github.route.tomorrow-light</code> with a plugin icon and a preview.
+          Uninstall the previous <code>com.chriskempson.tomorrow.light</code> build first; the
+          theme selection carries over.</li>
+    </ul>
+    <h2>1.4.3</h2>
+    <ul>
+      <li>Give code spans in doc comments (<code>+code+</code>, <code>`code`</code>) a light grey
+          background. They had no color of their own and rendered as black boxes.</li>
+    </ul>
+    <h2>1.4.2</h2>
+    <ul>
+      <li>Keep syntax colors inside search and usage highlights instead of turning matched
+          text black, and draw the deprecation strikeout in the text color instead of black.
+          Ruby line continuations and CoffeeScript interpolation marks no longer render black.</li>
+    </ul>
+    <h2>1.4.1</h2>
+    <ul>
+      <li>Color <code>TODO</code> comments aqua. Upstream set them to <code>FOREGROUND="0"</code>,
+          which renders black.</li>
+      <li>Strike through deleted text, files deleted from disk and APIs marked for removal
+          instead of drawing a bold underline, and box live template fields instead of
+          drawing a wavy underline.</li>
+    </ul>
+    <h2>1.4.0</h2>
+    <ul>
+      <li>Repair the diff viewer. All four bands carried <code>BACKGROUND="0"</code>, which
+          modern IDEs read as #000000, so inserted and deleted blocks were painted solid
+          black. Insert and modify now reuse the VCS gutter stripe colors.</li>
+    </ul>
+    <h2>1.3.0</h2>
+    <ul>
+      <li>Highlight the identifier under the caret in the scheme's own selection grey
+          instead of an off-palette salmon, and stop overriding the foreground so the
+          highlighted symbol keeps its syntax color.</li>
+    </ul>
+    <h2>1.2.0</h2>
+    <ul>
+      <li>Color Ruby symbols aqua. They shipped in the same green as Ruby strings, which
+          left <code>:blabla</code> and <code>"blabla"</code> indistinguishable.</li>
+    </ul>
+    <h2>1.1.0</h2>
+    <ul>
+      <li>Map the Tomorrow palette onto the semantic <code>DEFAULT_*</code> keys, so languages
+          and constructs added since the upstream scheme was written pick up the theme
+          instead of the platform's fallback colors.</li>
+      <li>Color inlay hints, breadcrumbs, inline debugger values, the block terminal,
+          structured log output and the bright half of the ANSI set.</li>
+      <li>Repair the VCS gutter stripes and line numbers, which the upstream scheme left
+          at grey-on-grey and at full text weight.</li>
+    </ul>
+  ]]></change-notes>
+
+  <description><![CDATA[
+    <p><img src="https://raw.githubusercontent.com/route/tomorrow-theme/main/docs/preview.png"
+            width="820" alt="Tomorrow Light in RubyMine"></p>
+    <p>The light <b>Tomorrow</b> palette as an editor color scheme, wrapped in a theme that
+    inherits the IDE's stock light look for everything outside the editor.</p>
+    <p>Tool windows, dialogs and the main chrome stay exactly as the bundled Light theme
+    renders them, so nothing in the UI can fall out of sync with the IDE version.
+    The editor uses Tomorrow's own colors: <code>#FFFFFF</code> background,
+    <code>#4D4D4C</code> text, <code>#8E908C</code> comments, and the
+    red/orange/yellow/green/aqua/blue/purple accent set.</p>
+    <p>The scheme does not pin a font, so your global editor font, size and line spacing
+    are left untouched.</p>
+    <p>Palette by Chris Kempson. Source:
+    <a href="https://github.com/route/tomorrow-theme">github.com/route/tomorrow-theme</a>.</p>
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <idea-version since-build="232" />
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="6d7b0d3c-5b84-4dd4-bce0-f6da938efa9f" path="/Tomorrow.theme.json" />
+  </extensions>
+</idea-plugin>
