@@ -1,10 +1,19 @@
 <idea-plugin>
   <id>io.github.route.tomorrow-light</id>
   <name>Tomorrow Light</name>
-  <version>1.5.0</version>
+  <version>1.6.0</version>
   <vendor email="d.vorotilin@gmail.com" url="https://github.com/route">Dmitry Vorotilin</vendor>
 
   <change-notes><![CDATA[
+    <h2>1.6.0</h2>
+    <ul>
+      <li>Color Ruby local variables and globals sky blue (<code>#4BA3D1</code>) so they read
+          apart from method calls, and constants blue instead of yellow.</li>
+      <li>Drop bold from all Ruby tokens. Operators and <code>=&gt;</code> use the text color;
+          <code>%w</code> literals and heredocs use the string green.</li>
+      <li>Folded regions, collapsed markdown link targets and HAML filter bodies no longer
+          render as black boxes.</li>
+    </ul>
     <h2>1.5.0</h2>
     <ul>
       <li>Publish as <code>io.github.route.tomorrow-light</code> with a plugin icon and a preview.

@@ -33,6 +33,7 @@ The scheme pins no font. `EDITOR_FONT_NAME`, `EDITOR_FONT_SIZE`, `LINE_SPACING` 
 | Aqua       | `#3E999F` |
 | Blue       | `#4271AE` |
 | Purple     | `#8959A8` |
+| Local variable | `#4BA3D1` |
 
 ## Install
 
@@ -41,7 +42,7 @@ The scheme pins no font. `EDITOR_FONT_NAME`, `EDITOR_FONT_SIZE`, `LINE_SPACING` 
 ```
 
 Then in the IDE: **Settings → Plugins → ⚙ → Install Plugin from Disk…**, pick
-`dist/tomorrow-light-1.5.0.zip`, restart, and select **Tomorrow** under
+`dist/tomorrow-light-1.6.0.zip`, restart, and select **Tomorrow** under
 **Settings → Appearance & Behavior → Appearance → Theme**.
 
 No marketplace account, no network access, no build tooling beyond `jar` and `zip`.
@@ -74,7 +75,7 @@ re-run:
 python3 tools/modernize.py src/Tomorrow.xml
 ```
 
-**126 attribute keys added.** The largest group is the semantic `DEFAULT_*` set
+**127 attribute keys added.** The largest group is the semantic `DEFAULT_*` set
 (`DEFAULT_KEYWORD`, `DEFAULT_STRING`, `DEFAULT_INSTANCE_FIELD`, and so on). The upstream
 scheme defines none of them, because `DefaultLanguageHighlighterColors` did not exist yet.
 Every language plugin written since inherits from those keys rather than declaring its own,
@@ -96,11 +97,11 @@ upstream, listed here because they change colors the original did specify:
 | `ANNOTATIONS_COLOR` | `#000000` | `#8E908C` | Pure black, off-palette, for VCS blame text |
 | `SELECTED_TEARLINE_COLOR` | `#FFFFFF` | `#8E908C` | White on white |
 
-**14 attributes replaced**, via `ATTRIBUTE_OVERRIDES`:
+**37 attributes replaced**, via `ATTRIBUTE_OVERRIDES`:
 
 | Key | Upstream | Now | Why |
 |-----|----------|-----|-----|
-| `RUBY_SYMBOL` | `#718C00` | `#3E999F` | Same green as `RUBY_STRING`, so `:blabla` and `"blabla"` rendered identically. Aqua has the least competition in Ruby, holding only operators and `%w` literals. The bold weight upstream sets is kept. |
+| `RUBY_SYMBOL` | `#718C00` | `#3E999F` | Same green as `RUBY_STRING`, so `:blabla` and `"blabla"` rendered identically. Aqua has the least competition in Ruby once operators and `%w` literals move off it. |
 | `IDENTIFIER_UNDER_CARET_ATTRIBUTES` | `#E77673` on white text | `#D6D6D6`, no foreground | Salmon belonging to no part of the palette, louder than the `#EAB700` a real search uses, and the white foreground erased the syntax color of the highlighted symbol. |
 | `WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES` | `#E77673` on white text | `#D6D6D6`, no foreground | Same, for write access. Upstream sets both to the same value, so the two never did read apart. |
 | `DIFF_INSERTED` | `BACKGROUND="0"` | `#C6D199` | See below |
@@ -114,6 +115,19 @@ upstream, listed here because they change colors the original did specify:
 | `DEPRECATED_ATTRIBUTES` | `EFFECT_COLOR="0"` | `#4D4D4C` | Same bug: a pure black strikeout. The color can't be dropped, because a strikeout without one isn't drawn. |
 | `RUBY_LINE_CONTINUATION` | `FOREGROUND="0"` | no foreground | Same bug: a trailing `\` rendered black. |
 | `COFFEESCRIPT.EXPRESSIONS_SUBSTITUTION_MARK` | `FOREGROUND="0"` | no foreground | Same bug: `#{` and `}` rendered black. |
+| `FOLDED_TEXT_ATTRIBUTES` | `#18191A`, underlined | `#8E908C` on `#EFEFEF` | The Tomorrow Night background, so folded regions and collapsed markdown link targets were solid black boxes. |
+| `HAML_FILTER_CONTENT` | `#18191A` | `#EFEFEF` | Same, for HAML filter bodies. |
+
+Ruby is further aligned with the author's Zed setup for Tomorrow:
+
+| Key | Upstream | Now |
+|-----|----------|-----|
+| `RUBY_LOCAL_VAR_ID`, `DEFAULT_LOCAL_VARIABLE` | text color | `#4BA3D1`, so locals read apart from method calls |
+| `RUBY_GVAR`, `RUBY_NTH_REF` | `#C82829` | `#4BA3D1`, not bold |
+| `RUBY_CONSTANT` | `#EAB700` | `#4271AE`, matching constant declarations |
+| `RUBY_OPERATION_SIGN`, `RUBY_HASH_ASSOC` | `#3E999F` / bold | text color, not bold |
+| `RUBY_WORDS`, `RUBY_HEREDOC_ID`, `RUBY_HEREDOC_CONTENT` | aqua / yellow / text | `#718C00`, like every other string |
+| `RUBY_KEYWORD`, `RUBY_METHOD_NAME`, `RUBY_SPECIFIC_CALL`, `RUBY_PARAMDEF_CALL`, `RUBY_IVAR`, `RUBY_CVAR`, `RUBY_STRING`, `RUBY_SYMBOL`, `RUBY_REGEXP`, `RUBY_ESCAPE_SEQUENCE` | bold | same color, regular weight |
 
 The diff bands are an upstream bug rather than a taste call. The scheme writes colors as
 bare integers with the leading zeros dropped — `ff00` for green, `ff` for blue — so `0` was

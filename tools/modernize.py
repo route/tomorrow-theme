@@ -13,6 +13,7 @@ BG, LINE, SEL = "ffffff", "efefef", "d6d6d6"
 FG, COMMENT = "4d4d4c", "8e908c"
 RED, ORANGE, YELLOW = "c82829", "f5871f", "eab700"
 GREEN, AQUA, BLUE, PURPLE = "718c00", "3e999f", "4271ae", "8959a8"
+LOCAL = "4ba3d1"
 
 NORMAL, BOLD, ITALIC, BOLD_ITALIC = "0", "1", "2", "3"
 BOXED, UNDERSCORE, WAVE, STRIKEOUT, BOLD_UNDERSCORE = "0", "1", "2", "3", "4"
@@ -63,7 +64,8 @@ ADDITIONS.update({
     "DEFAULT_DOC_MARKUP": attrs(fg=AQUA),
     "DEFAULT_CONSTANT": attrs(fg=ORANGE),
     "DEFAULT_IDENTIFIER": attrs(fg=FG),
-    "DEFAULT_LOCAL_VARIABLE": attrs(fg=FG),
+    "DEFAULT_LOCAL_VARIABLE": attrs(fg=LOCAL),
+    "DEFAULT_PARAMETER": attrs(fg=ORANGE),
     "DEFAULT_INSTANCE_FIELD": attrs(fg=RED),
     "DEFAULT_STATIC_FIELD": attrs(fg=RED, font=ITALIC),
     "DEFAULT_INSTANCE_METHOD": attrs(fg=BLUE),
@@ -206,7 +208,29 @@ def tint(hex_color, amount=0.6):
 # left `:blabla` and "blabla" indistinguishable; aqua is the accent with the
 # least competition in Ruby (operators and %w literals).
 ATTRIBUTE_OVERRIDES = {
-    "RUBY_SYMBOL": {"FOREGROUND": AQUA},
+    "RUBY_SYMBOL": {"FOREGROUND": AQUA, "FONT_TYPE": None},
+    # Ruby follows the Zed Tomorrow setup: no bold anywhere, constants and class
+    # names in blue alongside methods, local variables in a lighter sky blue so
+    # they read apart from method calls, operators in the text color.
+    "DEFAULT_LOCAL_VARIABLE": {"FOREGROUND": LOCAL},
+    "RUBY_LOCAL_VAR_ID": {"FOREGROUND": LOCAL},
+    "RUBY_GVAR": {"FOREGROUND": LOCAL, "FONT_TYPE": None},
+    "RUBY_NTH_REF": {"FOREGROUND": LOCAL, "FONT_TYPE": None},
+    "RUBY_CONSTANT": {"FOREGROUND": BLUE},
+    "RUBY_KEYWORD": {"FONT_TYPE": None},
+    "RUBY_METHOD_NAME": {"FONT_TYPE": None},
+    "RUBY_SPECIFIC_CALL": {"FONT_TYPE": None},
+    "RUBY_PARAMDEF_CALL": {"FONT_TYPE": None},
+    "RUBY_IVAR": {"FONT_TYPE": None},
+    "RUBY_CVAR": {"FONT_TYPE": None},
+    "RUBY_STRING": {"FONT_TYPE": None},
+    "RUBY_REGEXP": {"FONT_TYPE": None},
+    "RUBY_ESCAPE_SEQUENCE": {"FONT_TYPE": None},
+    "RUBY_HEREDOC_ID": {"FOREGROUND": GREEN, "FONT_TYPE": None, "EFFECT_TYPE": None},
+    "RUBY_HEREDOC_CONTENT": {"FOREGROUND": GREEN, "FONT_TYPE": None},
+    "RUBY_WORDS": {"FOREGROUND": GREEN, "FONT_TYPE": None},
+    "RUBY_OPERATION_SIGN": {"FOREGROUND": FG},
+    "RUBY_HASH_ASSOC": {"FOREGROUND": FG, "FONT_TYPE": None},
     # Clicking an identifier lit every occurrence in a salmon #E77673 that belongs
     # to no part of the palette, louder than the yellow a real search uses. The
     # white foreground on top of it also erased the syntax color of whatever was
@@ -223,6 +247,11 @@ ATTRIBUTE_OVERRIDES = {
     "DIFF_MODIFIED": {"BACKGROUND": tint(BLUE), "ERROR_STRIPE_COLOR": tint(BLUE, 0.4)},
     "DIFF_DELETED": {"BACKGROUND": SEL, "ERROR_STRIPE_COLOR": tint(COMMENT, 0.3)},
     "DIFF_CONFLICT": {"BACKGROUND": tint(RED, 0.7), "ERROR_STRIPE_COLOR": tint(RED, 0.4)},
+    # Upstream painted these with the Tomorrow Night background #18191A, so
+    # collapsed regions (markdown link targets, folded blocks) and HAML filter
+    # bodies showed up as solid black boxes in the light scheme.
+    "FOLDED_TEXT_ATTRIBUTES": {"FOREGROUND": COMMENT, "BACKGROUND": LINE, "EFFECT_TYPE": None},
+    "HAML_FILTER_CONTENT": {"BACKGROUND": LINE},
     "TODO_DEFAULT_ATTRIBUTES": {"FOREGROUND": AQUA},
     "SEARCH_RESULT_ATTRIBUTES": {"FOREGROUND": None},
     "TEXT_SEARCH_RESULT_ATTRIBUTES": {"FOREGROUND": None},
@@ -247,11 +276,6 @@ COLOR_OVERRIDES = {
 
 COLOR_ADDITIONS = {
     "DELETED_LINES_COLOR": tint(RED),
-    # Upstream painted these with the Tomorrow Night background #18191A, so
-    # collapsed regions (markdown link targets, folded blocks) and HAML filter
-    # bodies showed up as solid black boxes in the light scheme.
-    "FOLDED_TEXT_ATTRIBUTES": {"FOREGROUND": COMMENT, "BACKGROUND": LINE, "EFFECT_TYPE": None},
-    "HAML_FILTER_CONTENT": {"BACKGROUND": LINE},
     "WHITESPACES_MODIFIED_LINES_COLOR": tint(BLUE, 0.4),
     "IGNORED_ADDED_LINES_BORDER_COLOR": tint(GREEN, 0.4),
     "IGNORED_MODIFIED_LINES_BORDER_COLOR": tint(BLUE, 0.4),
