@@ -247,6 +247,11 @@ COLOR_OVERRIDES = {
 
 COLOR_ADDITIONS = {
     "DELETED_LINES_COLOR": tint(RED),
+    # Upstream painted these with the Tomorrow Night background #18191A, so
+    # collapsed regions (markdown link targets, folded blocks) and HAML filter
+    # bodies showed up as solid black boxes in the light scheme.
+    "FOLDED_TEXT_ATTRIBUTES": {"FOREGROUND": COMMENT, "BACKGROUND": LINE, "EFFECT_TYPE": None},
+    "HAML_FILTER_CONTENT": {"BACKGROUND": LINE},
     "WHITESPACES_MODIFIED_LINES_COLOR": tint(BLUE, 0.4),
     "IGNORED_ADDED_LINES_BORDER_COLOR": tint(GREEN, 0.4),
     "IGNORED_MODIFIED_LINES_BORDER_COLOR": tint(BLUE, 0.4),
